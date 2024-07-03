@@ -1,4 +1,3 @@
-# Oric LOCI Batch #01 Supplement
 LOCI - Lovely Oric Computer Interface
 
 A condensed technical overview and tester guide for the first batch of Oric LOCI devices in July 2024. This is shared in Document form ahead of establishing Github repositories.
