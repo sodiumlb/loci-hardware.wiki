@@ -70,7 +70,7 @@ Currently the command line monitor has not been expanded with the Oric features 
 * VBUS power distribution switch hinders power going out to USB devices. Rev 1.2 boards have bodge wires to fix this so testing devices should operate correctly.
 
 ### FW
-* Action button is not debounced. Holding it pushed will give repeated toggling actions. **Fixed 2024-07-10**
+* **Fixed 2024-07-10** Action button is not debounced. Holding it pushed will give repeated toggling actions. 
 * Switching from LOCI to Oric ROMs isn’t always successful. Could be insufficient reset time or missing initialisations. Manually pressing the reset button usually resolves this.
 * File management: Read-only attributes have not been implemented. All files are writable.
 * Floppy emulation: No CRC functionality has been implemented. Currently just a minimum of FDC commands have been implemented, like seek, read and write sector.
@@ -78,12 +78,12 @@ Currently the command line monitor has not been expanded with the Oric features 
 * TinyUSB is the USB stack used in LOCI. It has limits to its device support, so not all USB devices will automatically work.
 
 ### ROM
-* Back traversing of directories is broken. This bug got introduced with the addition of a root listing of all USB devices. **Fixed 2024-07-08**
+* **Fixed 2024-07-08** Back traversing of directories is broken. This bug got introduced with the addition of a root listing of all USB devices. 
 * Stand-alone mode (no USB device) is currently broken. Something in the device and directory traversing hangs when there are no USB storage devices connected.
 * Just a minimum of functionality in place so far: Turn on/off floppy and tape emulation, navigate and select DSK and TAP files that are mounted.
 
 ### Software
-* Space1999 stops loading after HUD has been loaded, before isometric view/game is loaded/executed. **Fixed 2024-07-10**
+* **Fixed 2024-07-10** Space1999 stops loading after HUD has been loaded, before isometric view/game is loaded/executed. 
 
 ### Firmware update
 The firmware comes in a UF2 format file and no special tools or software is needed to install it. To update the LOCI firmware you need a computer and a USB cable to connect LOCI to the computer. It’s the same procedure as Rasberry Pi Pico updating.
