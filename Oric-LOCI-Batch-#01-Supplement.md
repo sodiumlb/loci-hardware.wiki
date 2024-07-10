@@ -70,7 +70,7 @@ Currently the command line monitor has not been expanded with the Oric features 
 * VBUS power distribution switch hinders power going out to USB devices. Rev 1.2 boards have bodge wires to fix this so testing devices should operate correctly.
 
 ### FW
-* Action button is not debounced. Holding it pushed will give repeated toggling actions.
+* Action button is not debounced. Holding it pushed will give repeated toggling actions. **Fixed 2024-07-10**
 * Switching from LOCI to Oric ROMs isn’t always successful. Could be insufficient reset time or missing initialisations. Manually pressing the reset button usually resolves this.
 * File management: Read-only attributes have not been implemented. All files are writable.
 * Floppy emulation: No CRC functionality has been implemented. Currently just a minimum of FDC commands have been implemented, like seek, read and write sector.
