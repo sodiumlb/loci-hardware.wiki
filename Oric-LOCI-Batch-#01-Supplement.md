@@ -78,12 +78,12 @@ Currently the command line monitor has not been expanded with the Oric features 
 * TinyUSB is the USB stack used in LOCI. It has limits to its device support, so not all USB devices will automatically work.
 
 ### ROM
-* Back traversing of directories is broken. This bug got introduced with the addition of a root listing of all USB devices.
+* Back traversing of directories is broken. This bug got introduced with the addition of a root listing of all USB devices. **Fixed 2024-07-08**
 * Stand-alone mode (no USB device) is currently broken. Something in the device and directory traversing hangs when there are no USB storage devices connected.
 * Just a minimum of functionality in place so far: Turn on/off floppy and tape emulation, navigate and select DSK and TAP files that are mounted.
 
 ### Software
-* Space1999 stops loading after HUD has been loaded, before isometric view/game is loaded/executed.
+* Space1999 stops loading after HUD has been loaded, before isometric view/game is loaded/executed. **Fixed 2024-07-10**
 
 ### Firmware update
 The firmware comes in a UF2 format file and no special tools or software is needed to install it. To update the LOCI firmware you need a computer and a USB cable to connect LOCI to the computer. It’s the same procedure as Rasberry Pi Pico updating.
@@ -97,6 +97,15 @@ The LOCI LED should not light up
 7. On the computer, copy the UF2 file to the mounted storage device and wait
 When the LOCI LED lights up, the process is complete and successful
 8. Disconnect the cable
+
+### ROM update
+The 6502 ROM for configuring LOCI comes in an RP6502 format file and no special tools or software is needed to install it. As of 2024-07-10, the firmware will look for the LOCI ROM in following files, in order, when the user presses the action button and enters RUN state:
+1. "loci_rom.rp6502" on a USB storage device
+2. "LOCI_ROM" on the internal flash storage
+3. "CUMINIROM" on the internal flash storage (fallback to ROM install when shipped)
+This means to run the latest ROM, the new ROM file only needs to be copied to the USB storage device connected to LOCI.
+
+> As of 2024-07-10, managing files on the internal flash storage requires using the command-line monitor "install" and "remove" commands on the serial connection over USB. Later this functionality will be included in the ROM itself.
 
 ## Testing
 While testers are free to do what they like, here are a couple of ideas and guidelines for what can help us improve LOCI for possibly higher success with a wider audience.
