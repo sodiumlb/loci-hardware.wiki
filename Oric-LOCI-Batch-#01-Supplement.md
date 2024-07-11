@@ -71,7 +71,7 @@ Currently the command line monitor has not been expanded with the Oric features 
 
 ### FW
 * **Fixed 2024-07-10** Action button is not debounced. Holding it pushed will give repeated toggling actions. 
-* Switching from LOCI to Oric ROMs isn’t always successful. Could be insufficient reset time or missing initialisations. Manually pressing the reset button usually resolves this.
+* **Improved 2024-07-11** Switching from LOCI to Oric ROMs isn’t always successful. Could be insufficient reset time or missing initialisations. Manually pressing the reset button usually resolves this.
 * File management: Read-only attributes have not been implemented. All files are writable.
 * Floppy emulation: No CRC functionality has been implemented. Currently just a minimum of FDC commands have been implemented, like seek, read and write sector.
 * Tape emulation: No write functionality implemented. Only CLOAD patch for Basic 1.1 in place.
