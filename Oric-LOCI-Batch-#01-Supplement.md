@@ -107,7 +107,8 @@ This means to run the latest ROM, the new ROM file only needs to be copied to th
 
 > As of 2024-07-10, managing files on the internal flash storage requires using the command-line monitor "install" and "remove" commands on the serial connection over USB. Later this functionality will be included in the ROM itself.
 
-> Due to this ROM search order, wait 3-5 seconds after power on before pressing the action button. If the action button is pressed befor the USB media has been detected and mounted, the system will default to the older ROM installed on internal flash.
+> Due to this ROM search order, wait 3-5 seconds after power on before pressing the action button. If the action button is pressed before the USB media has been detected and mounted, the system will default to the older ROM installed on internal flash.
+
 ## Testing
 While testers are free to do what they like, here are a couple of ideas and guidelines for what can help us improve LOCI for possibly higher success with a wider audience.
 
