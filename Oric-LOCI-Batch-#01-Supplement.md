@@ -13,7 +13,7 @@ LOCI comes with two physical user connectors: one 34p IDC connector for connecti
 ![LOCI board view of debug ports](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_debug_illustration.jpg)
 The board also includes two debug connectors: one I2C connector primarily for connecting an SSD1306 display, and one SWD connector for accessing the RP2040 internal state. These are typically not needed in normal use, and are not exposed when the case is used.
 
-![LOCI top view of buttons](images/loci_top_illustration.jpg)
+![LOCI top view of buttons](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_top_illustration.jpg)
 The board and the standard case exposes three buttons
 1. Action - a software defined button for the user to interact with LOCI. This is the red or white button on the case, depending on style.
 2. Reset - a hardware reset button for the Oric. It does not directly interact with the LOCI firmware. This is the black button.
