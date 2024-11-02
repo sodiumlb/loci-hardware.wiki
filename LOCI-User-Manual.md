@@ -68,12 +68,14 @@ When the user exits the LOCI ROM, LOCI will be actively managing the memory map,
 Pushing the action button again while an Oric application is running will suspend the application (if possible) and bring the LOCI ROM back again with the option to resume the suspeded application.  
 
 ## Using the LOCI ROM
-The LOCI ROM is mapped in and executed when the user pushes the Action button. It allows for the configuration of the LOCI emulation functions by keyboard navigation.
+![LOCI ROM main UI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_rom_main_ui.jpg)
+
+The LOCI ROM allows for the configuration of the LOCI emulation functions by keyboard navigation.
 Keyboard mapping:
 * Arrows up/down:	Move between menu items
 * Space:			Select file or toggle current menu item
 * Esc:			Exit current popup, or boot if at the top menu
-Other keys may be in active use for in-development features or debug functionality and give undefined results/behavior.
+
 
 There is no dedicated eject/unmount menu element at the moment, but pressing Space after the file selection dialog shows, but before navigating to any directory items, will unmount the previous mounted file without mounting a new.
 
