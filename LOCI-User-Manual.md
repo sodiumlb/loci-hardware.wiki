@@ -5,14 +5,27 @@ This manual covers the general use of LOCI based on hardware Rev 1.3, firmware v
 ## Device overview
 LOCI is an expansion device for Oric computers and primarily provides ROM and storage emulation of floppy and cassette devices. Secondarily features are device expansion over USB for simple HID (e.g. mouse, keyboard, game controllers) and CDC (serial, serial modem) devices.
 
+### Features
+So far LOCI has
+* Microdrive emulation (WD179x FDC) - emulates four floppy drives for read and write of Oric DSK files
+* Cassette (tape drive) emulation - reads TAP files at bits and bytes level by patching of Basic 1.0 and 1.1 ROM tape routines
+* ROM emulation - virutally replace Oric ROM. LOCI ROM, Oric Basic1.0 Oric Basic1.1 and Mike Brown's diagnostic ROM supported.
+* Internal storage - 15MB of internal flash storage for user files
+* USB storage - access USB storage devices like thumb drives for using or transferring files
+* ACIA emulation - exposes USB CDC modem devices like [PicoWifiModemUSB](https://github.com/sodiumlb/PicoWiFiModemUSB) as ACIA serial port
+* HID access - USB mouse and other HID devices can be accessed from Oric (new APIs, not emulated)
+* Timing tuning - adjustments for the physical interface between LOCI and Oric (like RV1)
+
+
+### Compatibility
 Oric computers known to work with LOCI
 * Oric-1 48k
 * Atmos
+* Nova 64
+* Oric-1 16k (no DSK emulation)
 
 Oric computers that should work with LOCI but lack testing
-* Oric-1 16k (no DSK emulation)
 * Pravetz 8D
-* Nova 64
 
 Oric computers not supported
 * Telestrat
@@ -21,9 +34,13 @@ Oric computers not supported
 
 > Oric computers are famously quirky and individually temperamental. While LOCI aims to work on many, it may not be able to work all.
 
+### Connections
+
 ![LOCI rear view of USB-C port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usbc_illustration.jpg)
 ![LOCI front view of EXP port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_exp_illustration.jpg)
 LOCI comes with two physical user connectors: one 34p IDC connector for connecting to the Oric expansion port, and one USB-C connector for connecting USB devices. LOCI is a USB host that can accept a subset of USB devices, but not connect directly to other USB masters, like computers, during normal operation.
+
+### Buttons
 
 ![LOCI top view of buttons](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_top_illustration.jpg)
 The board and the standard case exposes three buttons
