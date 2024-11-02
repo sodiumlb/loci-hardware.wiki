@@ -48,6 +48,8 @@ The board and the standard case exposes three buttons
 2. Reset - a hardware reset button for the Oric. It does not directly interact with the LOCI firmware. This is the black button.
 3. Firmware - this is for upgrading the MCU firmware. This is the “hidden” button on the case.
 
+---
+
 ## Power
 LOCI does not have a separate power connector, but instead uses the integrated power available in the user connectors. So it can be powered from either the Oric expansion port, or the USB-C port. 
 
@@ -84,17 +86,40 @@ When the user exits the LOCI ROM, LOCI will be actively managing the memory map,
 
 Pushing the action button again while an Oric application is running will suspend the application (if possible) and bring the LOCI ROM back again with the option to resume the suspeded application.  
 
+---
+
 ## Using the LOCI ROM
 ![LOCI ROM main UI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_rom_main_ui.jpg)
 
 The LOCI ROM allows for the configuration of the LOCI emulation functions by keyboard navigation.
-Keyboard mapping:
-* Arrows up/down:	Move between menu items
-* Space:			Select file or toggle current menu item
-* Esc:			Exit current popup, or boot if at the top menu
+Basic keyboard navigation:
+| Key | Action |
+|:----|:-------|
+| Arrows up/down | Move between menu items |
+| Space | Select file or toggle current menu item |
+| Esc   | Exit current popup, or boot if at the top menu |
+
+Top menu keyboard short-cuts
+| Key | Action |
+|:----|:-------|
+| A B C D | Navigate to virtual floppy drive ABCD |
+| T    | Navigate to virual tape drive |
+| K    | Navigate to tape counter |
+| M    | Navigate to mouse on/off |
+| O    | Navigate to ROM select |  
+| R    | Navigate to RV1 adjust |
+| + -  | Increase/decrease value (when RV1 hightlighted) | 
+| S    | Auto-tune physical interface timing (tior) |
+| Return| Return to suspended application if possible |
 
 
-There is no dedicated eject/unmount menu element at the moment, but pressing Space after the file selection dialog shows, but before navigating to any directory items, will unmount the previous mounted file without mounting a new.
+File navigator keyboard short-cuts
+| Key | Action |
+|:----|:-------|
+| Arrows left/right | Navigate to next directory listing page (if possible) |
+| F   | Navigate to filter |
+| I   | Install highligthed file to internal flash (if navigating on USB device) |
+| Del | Delete hightlighted file from internal flash (if navigating on internal flash ) |
 
 
 ### Firmware update
@@ -110,14 +135,18 @@ The LOCI LED should not light up
 When the LOCI LED lights up, the process is complete and successful
 8. Disconnect the cable
 
+> **Note** No user files can be installed through the virtual USB storage device used for firmware update. To copy user files to internal flash, they need to be installed from USB storage devices while the LOCI ROM is running on an Oric.
+ 
+
 ### ROM update
-The 6502 ROM for configuring LOCI comes in an RP6502 format file and no special tools or software is needed to install it. As of 2024-07-10, the firmware will look for the LOCI ROM in following files, in order, when the user presses the action button and enters RUN state:
-1. "loci_rom.rp6502" on a USB storage device
-2. "LOCI_ROM" on the internal flash storage
-3. "CUMINIROM" on the internal flash storage (fallback to ROM install when shipped)
+The official firmware releases come with some key ROMs embedded in the firmware update: LOCI ROM and Mike Brown's diagnostic ROM. This means in most cases separate updates for the LOCI ROM is not needed. The embedded LOCI ROM can be superseeded by placeing a LOCI ROM file on a connected USB storage device or install in the internal flash.
+
+The 6502 ROM for configuring LOCI comes in an RP6502 format file and no special tools or software is needed to install it. The firmware will look for the LOCI ROM in following files, in order, when the user presses the action button:
+1. "locirom.rp6502" on a USB storage device
+2. "LOCIROM" on the internal flash storage
+3. Embedded in the firmware
 This means to run the latest ROM, the new ROM file only needs to be copied to the USB storage device connected to LOCI.
 
-> As of 2024-07-10, managing files on the internal flash storage requires using the command-line monitor "install" and "remove" commands on the serial connection over USB. Later this functionality will be included in the ROM itself.
+> Due to this ROM search order, wait 3-5 seconds after power on before pressing the action button. If the action button is pressed before the USB media has been detected and mounted, the system will default to the LOCI ROM installed on internal flash or embedded in the firmware.
 
-> Due to this ROM search order, wait 3-5 seconds after power on before pressing the action button. If the action button is pressed before the USB media has been detected and mounted, the system will default to the older ROM installed on internal flash.
-
+> No version check is done. Remove USB or internal flash LOCI ROMs if you want to run a newer LOCI ROM that is firmware embedded.
