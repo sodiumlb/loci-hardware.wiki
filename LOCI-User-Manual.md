@@ -11,8 +11,8 @@ This User Manual describes the general use of LOCI hardware revision 1.3, firmwa
 ### Feature Details
 
 LOCI currently supports:
-* Microdrive emulation (WD179x FDC) - emulates four floppy drives for read and write of Oric DSK files
-* Cassette (tape drive) emulation - reads TAP files at bits and bytes level by patching of Basic 1.0 and 1.1 ROM tape routines
+* Microdrive emulation (WD179x FDC) - emulates four floppy drives for read and write of Oric .DSK files
+* Cassette (tape drive) emulation - reads .TAP files at bits and bytes level by patching of Basic 1.0 and 1.1 ROM tape routines
 * ROM emulation - virutally replace Oric ROM. LOCI ROM, Oric Basic1.0 Oric Basic1.1 and Mike Brown's diagnostic ROM supported.
 * USB storage - access USB storage devices (thumb drives) and use as Oric disk storage
 * Internal storage - 15MB of internal flash storage for user files
@@ -26,7 +26,7 @@ Oric computers known to work with LOCI:
 * Oric-1 48k
 * Atmos
 * Nova 64
-* Oric-1 16k (no DSK emulation)
+* Oric-1 16k (no .DSK emulation)
 
 Oric computers that should work with LOCI but have not been tested:
 * Pravetz 8D
