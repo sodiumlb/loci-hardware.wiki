@@ -30,6 +30,7 @@ Oric computers known to work with LOCI:
 
 Oric computers that should work with LOCI but have not been tested:
 * Pravetz 8D
+> Pravetz 8D connectors are upside-down compared to other Oric computers.
 
 Oric computers not supported by LOCI:
 * Telestrat
@@ -71,8 +72,6 @@ When a USB Hub is connected to LOCI's USB-C port, LOCI will draw additional powe
 
 ## Connecting to Oric
 LOCI connects to the Oric BUS Expansion port with a straight 34p IDC cable. A short cable is highly recommended for best stability. Take care matching pin 1 on LOCI to pin 1 on the Oric.
-
-> Pravetz 8D connectors are upside-down compared to other Oric computers.
 
 ## Connecting USB devices
 LOCI exposes one USB-C connector with USB 2.0 Full Speed host mode, intended primarily to connect USB storage devices such as thumb drives, containing the Users .TAP and .DSK files, which will be accessible to the Oric. To connect more than one USB device to Oric/LOCI, a small, powered USB hub may be used.
@@ -158,6 +157,7 @@ When the user presses the LOCI Action button, LOCI will look for the ROM in a sp
 1. "locirom.rp6502" on a USB storage device
 2. "LOCIROM" on the internal flash storage
 3. Embedded in the firmware
+
 This means to run an additional ROM, the new ROM file only needs to be copied to the USB storage device connected to LOCI.
 
 > Due to this ROM search order, wait 3-5 seconds after power on before pressing the LOCI Action button. If the LOCI Action button is pressed before the USB media has been detected and mounted, the system will default to the LOCI ROM installed on internal flash or embedded in the firmware.
