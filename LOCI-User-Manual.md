@@ -153,16 +153,16 @@ Directory listings have a short case-insensitive filename filter applied. This i
 To clear the filter or edit it, navigate to the filter field, or press the `F` keyboard shortcut. Use the `Del` key to delete characters, and type as normal to compose a new filter. Use the `Return` key when done editing, and the directory listing will refresh using the new filter.
 
 ### Setting up floppy emulation
-LOCI emulates the Oric Microdisc floppy interface. It supports four virtual floppy drives A, B, C and D. The act of inserting a floppy is emulated by selecting a .DSK file from USB or internal storage, and assign it to one of the virtual drive letters in the LOCI UI. Only the newer MFM_DSK format is supported.
+LOCI emulates the Oric Microdisc floppy interface. It supports four virtual floppy drives A, B, C and D. The act of inserting a floppy is emulated by selecting a .DSK file from USB or internal storage, and assigning it to one of the virtual drive letters in the LOCI UI. Only the newer MFM_DSK format is supported.
 
 The Microdisc On/Off switch determines whether the emulated Microdisc device takes precedence over the Basic ROM when booting. It is automatically set to On when a .DSK file is selected for a virtual floppy device.
 
 > Write protection of .DSK files is currently not implemented. Do not use LOCI with the only copy of your files!
 
-To emulate ejection of a floppy, use the Eject button next to the virtual drive or the `Del` keyboard shortcut while the virtual drive is highlighted.
+To emulate the physical act of ejecting a floppy, use the Eject button next to the virtual drive or the `Del` keyboard shortcut while the virtual drive is highlighted.
 
 ### Setting up cassette emulation
-LOCI emulates cassettes by patching the Basic ROM routines for tape-reading. Basic 1.0 and Basic 1.1 ROM pathching is supported. Insertiion of a cassette is emulated by selecting a .TAP file from USB or internal storage to the virtual tap: drive in the LOCI UI.
+LOCI emulates cassettes by patching the Basic ROM routines for tape-reading. Basic 1.0 and Basic 1.1 ROM pathching is supported. Insertion of a cassette is emulated by selecting a .TAP file from USB or internal storage to the virtual tap: drive in the LOCI UI.
 
 The Cassette On/Off switch determines whether the ROM patches are applied or not. When Off, normal physical cassette drives can be connected and used with the Oric.
 
