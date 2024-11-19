@@ -169,3 +169,9 @@ Intégré dans le firmware
 Cela signifie que pour exécuter une ROM supplémentaire, le nouveau fichier ROM n’a besoin d’être copié que sur le périphérique de stockage USB connecté à LOCI. En raison de cet ordre de recherche ROM, attendez 3 à 5 secondes après la mise sous tension avant d’appuyer sur le bouton ACTION. Si vous appuyez sur le bouton ACTION avant que le support USB n’ait été détecté et monté, le système utilise par défaut la ROM LOCI installée sur la mémoire flash interne ou intégrée au micrologiciel.
 
 Attention : Aucune vérification de version n’est effectuée. Supprimez les ROM Flash USB ou LOCI si vous souhaitez exécuter une autre version.
+
+# Avertissement
+LOCI est un projet open source par et pour les utilisateurs d'Oric. Pour plus d'informations, se reporter aux licenses des sous-projets.
+
+# Remerciements
+LOCI a été développé par @sodiumlb et testé par la communauté Oric, notamment https://forum.defence-force.org/. N'hésitez pas à nous rejoindre pour participer aux discussions liées aux futurs développements avec le LOCI.
