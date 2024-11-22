@@ -6,14 +6,14 @@ LOCI is an Oric BUS Expansion port peripheral for Oric-1/Atmos computers, provid
 LOCI provides a way to use modern peripherals with the 40+-year old Oric-1/Atmos computers. 
 
 ### LOCI Hardware Version
-This User Manual describes the general use of LOCI hardware revision 1.3, firmware v0.1.28 and ROM v0.1.22
+This User Manual describes the general use of LOCI hardware revision 1.3, firmware v0.2.0 and ROM v0.2.0
 
 ### Feature Details
 
 LOCI currently supports:
 * Microdrive emulation (WD179x FDC) - emulates four floppy drives for read and write of Oric .DSK files
 * Cassette (tape drive) emulation - reads .TAP files at bits and bytes level by patching of Basic 1.0 and 1.1 ROM tape routines
-* ROM emulation - virutally replace Oric ROM. LOCI ROM, Oric Basic1.0 Oric Basic1.1 and Mike Brown's diagnostic ROM supported.
+* ROM emulation - virutally replace Oric ROM. Supports custom .ROM files. LOCI ROM, Oric Basic1.0, Oric Basic1.1 and Mike Brown's diagnostic ROM have special support
 * USB storage - access USB storage devices (thumb drives) and use as Oric disk storage
 * Internal storage - 15MB of internal flash storage for user files
 * ACIA emulation - exposes USB CDC modem devices to Oric as an ACIA serial port (for example [PicoWifiModemUSB](https://github.com/sodiumlb/PicoWiFiModemUSB)) 
@@ -173,9 +173,13 @@ Tape emulation includes a tape counter showing current position of the .TAP file
 ![LOCI UI file browsing inside TAP file](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_rom_navigate_tap_parts.jpg)
 
 ### Setting up Oric ROM emulation
-LOCI supports booting in Oric-1 (Basic 1.0) or Atmos (Basic 1.1) mode. This can be useful as some programs only support the older Oric-1 ROM. Cassettte emulation ROM patches are applied differently in the two modes.
+LOCI supports booting in Oric-1 (Basic 1.0) or Atmos (Basic 1.1) mode. This can be useful as some programs only support the older Oric-1 ROM. Cassettte emulation ROM patches are applied differently in these two modes.
 
-Use the `O` keyboard shortcut to jump to the ROM selection control and `Space` to select between the different versions. 
+Use the `O` keyboard shortcut to jump to the ROM selection control and `Space` to select between the different nateive modes.
+
+Additionally, a custom .ROM file can be selected at the "rom:" file selection prompt. This supports up to 16kB raw .ROM files in place of the normal Oric ROMs and are mapped in at the top of the Oric address space.
+
+Note that no cassette emulation patches are applied. Microdisc emulation _can_ be enabled (mapping in of Microdisc ROM at boot) but requires the custom ROM to support whatever functionality the Microdisc ROM requires to function. 
 
 ### Setting up USB mouse support
 > USB mouse support in the ROM is currently only provided as a proof of concept. It does not emulate any existing mouse interfaces which may have previously been available for Oric systems, so only new or patched old programs can make use of it.
