@@ -1,3 +1,5 @@
+[Version française](https://github.com/sodiumlb/loci-hardware/wiki/LOCI-Mode-d'emploi)
+
 _LOCI - Lovely Oric Computer Interface_
 
 ## LOCI Device Overview
