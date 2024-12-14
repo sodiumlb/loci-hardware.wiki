@@ -8,7 +8,7 @@ LOCI is an Oric BUS Expansion port peripheral for Oric-1/Atmos computers, provid
 LOCI provides a way to use modern peripherals with the 40+-year old Oric-1/Atmos computers. 
 
 ### LOCI Hardware Version
-This User Manual describes the general use of LOCI hardware revision 1.3, firmware v0.2.0 and ROM v0.2.0
+This User Manual describes the general use of LOCI hardware revision 1.3, firmware v0.2.3 and ROM v0.2.5
 
 ### Feature Details
 
@@ -89,11 +89,11 @@ Some additional verified-working and non-working USB devices are recorded on [LO
 ## Operational model
 When LOCI is powered on, it is in a passive mode in which the Oric computer is not affected or controlled by LOCI. The Orics internal BASIC ROM should boot, and classic physical tape-loading should be used.
 
-Pushing the LOCI Action button once will boot the Oric into the LOCI UI (User Interface), putting Oric under control of LOCI. 
+Pushing the LOCI Action button shortly once will boot the Oric into the LOCI UI (User Interface), putting Oric under control of LOCI. 
 
 When the user exits the LOCI UI, LOCI will be actively managing the memory map, ROMs and emulated devices for the Oric, as configured. 
 
-Pushing the LOCI Action button while an Oric application is running will suspend the application (if possible) and display the LOCI UI with the option to resume the suspended application.  
+Pushing the LOCI Action button shortly while an Oric application is running will suspend the application (if possible) and display the LOCI UI with the option to resume the suspended application.  
 
 ---
 
@@ -127,6 +127,7 @@ File navigator keyboard shortcuts:
 | Key | Action |
 |:----|:-------|
 | Arrows `left` `right` | Navigate to next directory listing page (if possible) |
+| `/`   | Navigate to parent directory |
 | `F`   | Navigate to filter |
 | `I`   | Install highligthed file to internal flash (if navigating on USB device) |
 | `Del` | Delete hightlighted file from internal flash (if navigating on internal flash ) |
@@ -169,6 +170,8 @@ LOCI emulates cassettes by patching the Basic ROM routines for tape-reading. Bas
 The Cassette On/Off switch determines whether the ROM patches are applied or not. When Off, normal physical cassette drives can be connected and used with the Oric.
 
 The Auto/Bits switch selects whether both byte- and bits- reading patches are applied, or if only bits-reading are applied. Bits mode is usually only needed to test the bits- reading mode.
+
+The CLOAD/Auto switch selects whether autoload patches are applied. Autoloading works when booting cold, effectively jumping to running `CLOAD"` once BASIC has been initialised. Autoloading has no effect when returning to a suspended session, only on boot. When selecting a .TAP file to mount, the autoload system is set to Auto by default. Switch it back to CLOAD after mounting the .TAP file if manual loading is wanted.
 
 Tape emulation includes a tape counter showing current position of the .TAP file in bytes. .TAP files can contain multiple Oric memory dumps stored in sequence (such as on a real tape). To jump to the start of a particular location inside the .TAP, navigate to the tape counter (`K` keyboard shortcut), which will show a file browser indicating the contents of the .TAP file, allowing different sections of the .TAP file to be selected.
 
@@ -213,6 +216,13 @@ When the action button is hit during a running session, it will attempt to suspe
 To return to the suspended session, use the Return button or the `Return` keyboard shortcut.
 
 > Suspending and Returning is a relatively new capability and may not work in all situations. It requires the program to be actively using interrupt handling. 
+
+
+## Using the diagnostic ROM
+Courtesy of Mike Brown, the LOCI firmware comes with the Oric diagnistics ROM. To boot the Oric with this ROM, long-press (ca 3s) the LOCI action button.
+To fully utilise the diagnostic ROM, additional test-harness hardware is required. Read the documentation, as it includes critical information for using the ROM, the hardware required and understanding the diagnostic system.
+[https://oric.signal11.org.uk/html/diagrom.htm](https://oric.signal11.org.uk/html/diagrom.htm)
+
 
 ## LOCI Firmware Update
 LOCI Firmware is provided as a .UF2 file. No special tools or software are needed to update the LOCI Firmware - connect LOCI to a computer, and drag the .UF2 file to the LOCI USB storage device:
