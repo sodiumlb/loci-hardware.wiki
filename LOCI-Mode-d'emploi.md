@@ -6,7 +6,7 @@ LOCI est un périphérique à insérer sur le port d’extension Oric BUS, pour 
 Après le Cumulus et l’Erebus, LOCI offre un moyen d’utiliser des périphériques modernes avec les ordinateurs Oric-1/Atmos vieux de plus de 40 ans.
 
 ### Firmware du LOCI
-Ce manuel d’utilisation décrit l’utilisation générale du LOCI hardware 1.3, avec le firmware v0.1.30 et la ROM v0.1.22
+Ce manuel d’utilisation décrit l’utilisation générale du LOCI hardware 1.3, avec le firmware v0.2.3 et la ROM v0.2.5
 
 ### Détails des fonctionnalités
 LOCI prend actuellement en charge :
@@ -50,8 +50,8 @@ Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurit
 
 L’interface LOCI présente trois boutons :
 
-* Action – Le bouton (blanc ou rouge suivant les versions) permet à l’utilisateur d’interagir avec LOCI.
-* Reset – un bouton de réinitialisation matérielle pour l’Oric et le LOCI. Il s’agit du bouton noir.
+* Action – Le bouton (blanc ou rouge suivant les versions) permet à l’utilisateur d’interagir avec LOCI avec une pression brève.
+* Reset – le bouton noir est un bouton de réinitialisation matérielle pour l’Oric et le LOCI. Une brève pression permet de suspendre l'execution du logiciel, d'afficher l'interface utilisateur du LOCI avec la possibilité de reprendre l'application en attente.
 * Firmware – ce bouton caché permet de mettre à niveau le micrologiciel LOCI.
 
 ### Interface utilisateur
@@ -81,10 +81,12 @@ Raccourcis clavier :
 
 Navigation dans le gestionnaire de fichiers :
 
+
+* / : Remonter au répertoire parent
+* F : selectionner le filtre sur les fichiers
+* I : Installe le software sélectionné dans la mémoire interne du LOCI
+* DEL : Enleve les applications sélectionnées de la mémoire interne du LOCI
 * flèches gauches et droite : page de sélection suivante
-* F. Filtre sur les fichiers
-* I. : Copie du fichier encours dans la mémoire interne
-* DEL : Supprimer le fichier sélectionné de la mémoire flash interne
 
 Navigation dans les fichiers
 Lorsqu’un fichier ou un chemin d’accès est nécessaire, une fenêtre de navigation dans les fichiers s’affiche. Il répertoriera les éléments au niveau actuel de la hiérarchie. Le premier niveau affichera tous les appareils connectés et reconnus par LOCI. Les appareils sont numérotés à partir de 0, y compris les périphériques USB non pris en charge).
@@ -106,7 +108,8 @@ LOCI émule les cassettes en patchant les routines de base de la ROM pour la lec
 
 L’interrupteur Cassette On/Off détermine si les patchs ROM sont appliqués ou non. Lorsqu’il est éteint, des lecteurs de cassettes physiques normaux peuvent être connectés et utilisés avec l’Oric.
 
-Le commutateur Auto/Bits sélectionne si les correctifs de lecture d’octets et de bits sont appliqués ou si seules les correctifs de lecture de bits sont appliqués. Le mode bits n’est généralement nécessaire que pour tester le mode de lecture des bits.
+Le commutateur Auto/Bits sélectionne si les correctifs de lecture d’octets et de bits sont appliqués ou si seules les correctifs de lecture de bits sont appliqués. Le chargement est réalisé en automatique lorsqu'il est lancé à froid. L'auto-chargement est sans effet après une session suspendue. Si vous désirez réaliser le Loading à la main, il faudra mettre le commutateur de chargement CLOAD en manu.
+Le mode bits n’est généralement nécessaire que pour tester le mode de lecture des bits.
 
 L’émulation de bande comprend un compteur de bande indiquant la position actuelle du . TAP en octets. . Les fichiers TAP peuvent contenir plusieurs blocs de mémoire Oric stockés dans l’ordre (comme sur une vraie bande). Pour revenir au début d’un emplacement particulier à l’intérieur du . TAP, naviguez jusqu’au compteur de bande (raccourci clavier K), qui affichera un navigateur de fichiers indiquant le contenu du . TAP, autorisant différentes sections du fichier du fichier TAP à sélectionner.
 
@@ -117,6 +120,7 @@ LOCI prend en charge le démarrage en mode Oric-1 (Basic 1.0) ou Atmos (Basic 1.
 Utilisez le raccourci clavier O pour accéder à la commande de sélection de la ROM et toujours sur la barre espace pour sélectionner la version désirée.
 
 ### Configuration de l’émulation de la souris
+> La fonction d'émulation de la souris n'est pas encore fiable.
 Sélectionner Mouse et pressez espace pour passer en mode mouse on. Une souris USB physiquement connectée est reconnue active et LOCI permet l’utilisation d’un curseur basé sur la souris pour l’interface utilisateur LOCI. A noter que la souris ne pourra être utilisée que dans les programmes dédiés ou modifiés.
 
 ## Réglage de la synchronisation de l’interface
@@ -157,6 +161,7 @@ Les mises à jour du LOCI sont disponibles au téléchargement sur le [github](h
 
 ## Mise à jour des ROM disponibles dans LOCI
 LOCI offre la possibilité de remplacer la ROM Oric, et s’appuie en fait sur cette capacité à « patcher » la ROM Oric d’origine avec des routines permettant la prise en charge des périphériques LOCI, et à fournir l’interface utilisateur LOCI à des fins de configuration. Le firmware contient une ROM LOCI-Oric intégrée, avec les modifications nécessaires à la ROM Oric (Oric 1 et Atmos). Les versions officielles du firmware intègrent la ROM LOCI-Oric corrigée, et incluent également la ROM de diagnostic Oric de Mike Brown, qui est très utile pour réparer le matériel Oric.
+L'accès à la rom de Diagnostic est réalisée par un appui long sur le bouton ACTION.
 
 Les ROM intégrées peuvent être remplacées par d’autres fichiers ROM sur un périphérique de stockage USB connecté, et elles peuvent être installées dans la mémoire Flash LOCI interne. La ROM LOCI-Oric pour la configuration de LOCI est livrée dans un fichier au format RP6502 et aucun outil ou logiciel spécial n’est nécessaire pour l’installer. Il peut être mis à niveau indépendamment du firmware LOCI principal, au fur et à mesure des mises à jour.
 
