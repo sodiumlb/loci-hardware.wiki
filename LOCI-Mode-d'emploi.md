@@ -163,6 +163,10 @@ Les mises à jour du LOCI sont disponibles au téléchargement sur le [github](h
 LOCI offre la possibilité de remplacer la ROM Oric, et s’appuie en fait sur cette capacité à « patcher » la ROM Oric d’origine avec des routines permettant la prise en charge des périphériques LOCI, et à fournir l’interface utilisateur LOCI à des fins de configuration. Le firmware contient une ROM LOCI-Oric intégrée, avec les modifications nécessaires à la ROM Oric (Oric 1 et Atmos). Les versions officielles du firmware intègrent la ROM LOCI-Oric corrigée, et incluent également la ROM de diagnostic Oric de Mike Brown, qui est très utile pour réparer le matériel Oric.
 L'accès à la rom de Diagnostic est réalisée par un appui long sur le bouton ACTION.
 
+Avec l'accord de Mike Brown, le firmware du the LOCI intègre la ROM Diagnostic. Pour démarrer l'Oric avec cette ROM, appuyer sur le bouton action 3s. 
+Pour utiliser pleinement la ROM, des hardware complémentaires sont nécessaires. Liez les documentation en ligne, car elle décrit les informations critiques pour son utilisation, le hardware nécessaire et la compréhension du système de diagnostic.
+[https://oric.signal11.org.uk/html/diagrom.htm](https://oric.signal11.org.uk/html/diagrom.htm)
+
 Les ROM intégrées peuvent être remplacées par d’autres fichiers ROM sur un périphérique de stockage USB connecté, et elles peuvent être installées dans la mémoire Flash LOCI interne. La ROM LOCI-Oric pour la configuration de LOCI est livrée dans un fichier au format RP6502 et aucun outil ou logiciel spécial n’est nécessaire pour l’installer. Il peut être mis à niveau indépendamment du firmware LOCI principal, au fur et à mesure des mises à jour.
 
 ## Priorités dans le fonctionnement de la ROM LOCI
