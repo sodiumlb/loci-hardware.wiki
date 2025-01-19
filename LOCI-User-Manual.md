@@ -75,6 +75,16 @@ When a USB Hub is connected to LOCI's USB-C port, LOCI will draw additional powe
 ## Connecting to Oric
 LOCI connects to the Oric BUS Expansion port with a straight 34p IDC cable. A short cable is highly recommended for best stability. Take care matching pin 1 on LOCI to pin 1 on the Oric.
 
+## Getting files on LOCI
+Files need to be on a USB device for LOCI to access them.
+![Copy files to a USB device and connect to LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
+1. Get a USB drive for use with LOCI. USB-C thumb drives can be connected directly. USB-A drives need USB-C to USB-A adapter or a USB hub.
+2. Copy Oric floppy (.DSK), cassette (.TAP) or ROM (.ROM) files from a computer onto the USB drive
+3. Connect USB drive to LOCI
+
+
+LOCI can use the files on the USB drive directly or they can be installed from USB onto the internal flash (See [Using the LOCI UI](https://github.com/sodiumlb/loci-hardware/wiki/LOCI-User-Manual/_edit#using-the-loci-ui) )
+
 ## Connecting USB devices
 LOCI exposes one USB-C connector with USB 2.0 Full Speed host mode, intended primarily to connect USB storage devices such as thumb drives, containing the Users .TAP and .DSK files, which will be accessible to the Oric. To connect more than one USB device to Oric/LOCI, a small, powered USB hub may be used.
 
