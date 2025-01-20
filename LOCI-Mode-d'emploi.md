@@ -38,6 +38,10 @@ Restent incompatibles :
 Remarque : Les ordinateurs Oric sont notoirement capricieux. Soit fonctionnel sur de nombreux Oric, il se peut qu’il ne soit pas en mesure de fonctionner sur tous les systèmes.
 
 ### Alimentation du LOCI
+
+![LOCI rear view of USB-C port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usbc_illustration.jpg)
+![LOCI front view of EXP port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_exp_illustration.jpg)
+
 LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation complémentaire. Il peut donc être alimenté soit par le port usb-c soit par l'Oric
 
 ! En cas d'alimentation par le port USB, faire attention à mettre d'abord sous tension le port USB avant d'allumer l'Oric. 
