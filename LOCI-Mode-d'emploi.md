@@ -68,7 +68,9 @@ L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, 
 Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
 
 
-### Interface :
+### Interface utilisateur :
+
+![LOCI top view of buttons](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_top_illustration.jpg)
 
 L’interface LOCI présente trois boutons :
 
