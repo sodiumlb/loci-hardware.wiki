@@ -37,6 +37,23 @@ Restent incompatibles :
 
 Remarque : Les ordinateurs Oric sont notoirement capricieux. Soit fonctionnel sur de nombreux Oric, il se peut qu’il ne soit pas en mesure de fonctionner sur tous les systèmes.
 
+### Alimentation du LOCI
+LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation complémentaire. Il peut donc être alimenté soit par le port usb-c soit par l'Oric
+
+! En cas d'alimentation par le port USB, faire attention à mettre d'abord sous tension le port USB avant d'allumer l'Oric. 
+
+Lorsque le LOCI est alimenté par le port d'extension, le port USB est également alimenté par l'Oric. Dans ce cas, il faut faire attention à ne pas ajouter des périphériques gourmnands en énergie sur le LOCI pour ne pas risquer une surchauffe et une dégradation des régulateurs de tension de l'Oric.
+La puissance de l'alimentation d'origine de l'Oric est de 600mA, utilisés par l'Oric. Il est probable que le LOCI et quelques accessoires ne soient pas suffisamnent alimentés avec l'alimentation d'origine. Il est préférable de changer l'alimentation de l'Oric par une alimentation moderne 9V/1A.
+
+### Charger des fichiers sur le LOCI
+![Copier des fichiers sur une clé USB et la connecter au LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
+
+1. Prendre une clé usb à dédier au LOCI. Les clés usb-c peuvent être directement connectées au LOCI tandis que les clés usb-a nécessiteront un adaptateur ou un hub.
+2. Copier des fichiers Oric disquette (DSK) ou cassette (TAP) ou des banques de ROM (ROM) depuis votre ordinateur et les charger sur la clé usb
+3. Connecter la clé usb au LOCI.
+
+LOCI peut directement utiliser les fichiers présents sur la clé usb. Les fichiers peuvent également être transférés sur la mémoire interne.
+ 
 ### Connection :
 
 LOCI est livré avec deux connecteurs utilisateur physiques : un connecteur IDC 34p pour la connexion au port d’extension Oric et un port USB-C pour la connexion de périphériques USB. Le port USB-C fonctionne comme un hub USB pour l’Oric et n’est pas destiné à se connecter à d’autres périphériques hôtes USB, tels que des ordinateurs, des ordinateurs portables, etc. Le port USB-C peut être utilisé avec, par exemple, une clé USB, ou il peut être utilisé avec un hub USB alimenté supplémentaire afin de fournir plusieurs périphériques USB à l’Oric, par exemple avec plusieurs clés USB, une souris, un adaptateur USB-Wifi, etc.
@@ -45,6 +62,7 @@ La clé USB est à formater en FAT/exFAT
 
 L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, il est préférable d’alimenter l’Oric avec une alimentation 9V d’au moins 1A, et il est conseiller d’éviter de connecter des accessoires consommateurs d’électricité sur le LOCI.
 Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
+
 
 ### Interface :
 
