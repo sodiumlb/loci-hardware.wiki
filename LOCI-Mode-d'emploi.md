@@ -101,9 +101,11 @@ Le bouton ACTION LOCI pendant qu’une application Oric est en cours d’exécut
 
 L’interface clavier utilisateur LOCI permet de configurer le software à charger.
 
-* Flèches : Navigation dans le menu affiché à l’écran
-* Espace : Selection d’un fichier pour clic sur le bouton sélectionné.
-* Esc : Quitte la sélection en cours
+| Touche| Action |
+|:------|:-------|
+| Fleches `haut` `bas` | Navigation dans le menu affiché à l’écran |
+| `Espace` | Selection d’un fichier pour clic sur le bouton sélectionné |
+| `Esc`   | Quitte la sélection en cours |
 
 Raccourcis clavier :
 
