@@ -20,14 +20,16 @@ LOCI prend actuellement en charge :
 * HID access – La souris USB et d’autres périphériques HID sont accessibles à partir de l’Oric avec de nouvelles API.
 * Timing tuning – ajustements pour l’interface physique entre LOCI et Oric (comme RV1)
 
-### Compatibilité :
+### Compatibilité 
 La majorité des modèles d’Oric sont compatibles avec le LOCI ; tels que :
 
 * Oric-1 48k
 * Atmos
 * Nova 64
 * Oric-1 16k (sans .DSK emulation)
-* Pravetz 8D (non testé) [Attention, le branchement sur le Pravetz est à inverser]
+* Pravetz 8D (non testé) 
+
+> [Attention, le branchement sur le Pravetz est à inverser]
 
 Restent incompatibles :
 
@@ -35,19 +37,36 @@ Restent incompatibles :
 * Telestrat
 * Oric1 à double ROM
 
-Remarque : Les ordinateurs Oric sont notoirement capricieux. Soit fonctionnel sur de nombreux Oric, il se peut qu’il ne soit pas en mesure de fonctionner sur tous les systèmes.
+> Remarque : Les ordinateurs Oric sont notoirement capricieux. Soit fonctionnel sur de nombreux Oric, il se peut qu’il ne soit pas en mesure de fonctionner sur tous les systèmes.
 
-### Alimentation du LOCI
+### Connectique du LOCI, utilisation des peripheriques USB
 
 ![LOCI rear view of USB-C port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usbc_illustration.jpg)
 ![LOCI front view of EXP port](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_exp_illustration.jpg)
 
-LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation complémentaire. Il peut donc être alimenté soit par le port usb-c soit par l'Oric
+LOCI est livré avec deux connecteurs utilisateur physiques : un connecteur IDC 34p pour la connexion au port d’extension Oric et un port USB-C pour la connexion de périphériques USB. Le port USB-C fonctionne comme un hub USB pour l’Oric et n’est pas destiné à se connecter à d’autres périphériques hôtes USB, tels que des ordinateurs, des ordinateurs portables, etc. Le port USB-C peut être utilisé avec, par exemple, une clé USB, ou il peut être utilisé avec un hub USB alimenté supplémentaire afin de fournir plusieurs périphériques USB à l’Oric, par exemple avec plusieurs clés USB, une souris, un adaptateur USB-Wifi, etc.
 
-! En cas d'alimentation par le port USB, faire attention à mettre d'abord sous tension le port USB avant d'allumer l'Oric. 
+### Interface physique : Boutons
 
-Lorsque le LOCI est alimenté par le port d'extension, le port USB est également alimenté par l'Oric. Dans ce cas, il faut faire attention à ne pas ajouter des périphériques gourmnands en énergie sur le LOCI pour ne pas risquer une surchauffe et une dégradation des régulateurs de tension de l'Oric.
-La puissance de l'alimentation d'origine de l'Oric est de 600mA, utilisés par l'Oric. Il est probable que le LOCI et quelques accessoires ne soient pas suffisamnent alimentés avec l'alimentation d'origine. Il est préférable de changer l'alimentation de l'Oric par une alimentation moderne 9V/1A.
+![LOCI top view of buttons](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_top_illustration.jpg)
+
+L’interface LOCI présente trois boutons :
+
+1.Action – Le bouton (blanc ou rouge suivant les versions) permet à l’utilisateur d’interagir avec LOCI avec une pression brève.
+2.Reset – le bouton noir est un bouton de réinitialisation matérielle pour l’Oric et le LOCI. Une brève pression permet de suspendre l'execution du logiciel, d'afficher l'interface utilisateur du LOCI avec la possibilité de reprendre l'application en attente.
+3.Firmware – ce bouton caché permet de mettre à niveau le micrologiciel LOCI.
+
+---
+
+## Alimentation du LOCI
+
+Comme pour les autres extensions, il est préférable d’utiliser un cable de liaison court et en bon état.
+La clé USB est à formater en FAT/exFAT
+
+L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, il est préférable d’alimenter l’Oric avec une alimentation 9V d’au moins 1A, et il est conseiller d’éviter de connecter des accessoires consommateurs d’électricité sur le LOCI.
+Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
+
+
 
 ### Charger des fichiers sur le LOCI
 ![Copier des fichiers sur une clé USB et la connecter au LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
@@ -57,26 +76,24 @@ La puissance de l'alimentation d'origine de l'Oric est de 600mA, utilisés par l
 3. Connecter la clé usb au LOCI.
 
 LOCI peut directement utiliser les fichiers présents sur la clé usb. Les fichiers peuvent également être transférés sur la mémoire interne.
+
+
+--- 
+
+## Alimentation de LOCI
+
+LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation complémentaire. Il peut donc être alimenté soit par le port usb-c soit par l'Oric
+
+> En cas d'alimentation par le port USB, faire attention à mettre d'abord sous tension le port USB avant d'allumer l'Oric. 
+
+Lorsque le LOCI est alimenté par le port d'extension, le port USB est également alimenté par l'Oric. Dans ce cas, il faut faire attention à ne pas ajouter des périphériques gourmnands en énergie sur le LOCI pour ne pas risquer une surchauffe et une dégradation des régulateurs de tension de l'Oric.
+La puissance de l'alimentation d'origine de l'Oric est de 600mA, utilisés par l'Oric. Il est probable que le LOCI et quelques accessoires ne soient pas suffisamnent alimentés avec l'alimentation d'origine. Il est préférable de changer l'alimentation de l'Oric par une alimentation moderne 9V/1A.
+
  
-### Connection :
-
-LOCI est livré avec deux connecteurs utilisateur physiques : un connecteur IDC 34p pour la connexion au port d’extension Oric et un port USB-C pour la connexion de périphériques USB. Le port USB-C fonctionne comme un hub USB pour l’Oric et n’est pas destiné à se connecter à d’autres périphériques hôtes USB, tels que des ordinateurs, des ordinateurs portables, etc. Le port USB-C peut être utilisé avec, par exemple, une clé USB, ou il peut être utilisé avec un hub USB alimenté supplémentaire afin de fournir plusieurs périphériques USB à l’Oric, par exemple avec plusieurs clés USB, une souris, un adaptateur USB-Wifi, etc.
-Comme pour les autres extensions, il est préférable d’utiliser un cable de liaison court et en bon état.
-La clé USB est à formater en FAT/exFAT
-
-L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, il est préférable d’alimenter l’Oric avec une alimentation 9V d’au moins 1A, et il est conseiller d’éviter de connecter des accessoires consommateurs d’électricité sur le LOCI.
-Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
+## Connection :
 
 
 ### Interface utilisateur :
-
-![LOCI top view of buttons](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_top_illustration.jpg)
-
-L’interface LOCI présente trois boutons :
-
-* Action – Le bouton (blanc ou rouge suivant les versions) permet à l’utilisateur d’interagir avec LOCI avec une pression brève.
-* Reset – le bouton noir est un bouton de réinitialisation matérielle pour l’Oric et le LOCI. Une brève pression permet de suspendre l'execution du logiciel, d'afficher l'interface utilisateur du LOCI avec la possibilité de reprendre l'application en attente.
-* Firmware – ce bouton caché permet de mettre à niveau le micrologiciel LOCI.
 
 ### Interface utilisateur
 Lorsque LOCI est sous tension, il est dans un mode passif dans lequel l’ordinateur LOCI n’a pas d’influence. L.a ROM BASIC interne d’Oric démarre, et le chargement physique classique des bandes peut être utilisé.
