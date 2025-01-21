@@ -74,10 +74,9 @@ Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurit
 LOCI se connecte à l'Oric sur le port d'extension, avec un cable 34p IDC. Comme pour les autres extensions, il est préférable d’utiliser un cable de liaison court et en bon état.
 Attention à bien connecter la pin 1 du LOCI avec l'Oric
 
-### Charger des fichiers sur le LOCI
+## Charger des fichiers sur le LOCI
 Les fichiers doivent être stockés sur une clé USB pour être accessible à LOCI.
 ![Copier des fichiers sur une clé USB et la connecter au LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
-
 
 1. Prendre une clé usb à dédier au LOCI. Les clés usb-c peuvent être directement connectées au LOCI tandis que les clés usb-a nécessiteront un adaptateur ou un hub.
 2. Copier des fichiers Oric disquette (DSK) ou cassette (TAP) ou des banques de ROM (ROM) depuis votre ordinateur et les charger sur la clé usb
@@ -90,12 +89,15 @@ LOCI peut directement utiliser les fichiers présents sur la clé usb. Les fichi
 La clé USB est à formater en FAT/exFAT
 
 
+## Mode operatoire
 
 Lorsque LOCI est sous tension, il est dans un mode passif dans lequel l’ordinateur LOCI n’a pas d’influence. L.a ROM BASIC interne d’Oric démarre, et le chargement physique classique des bandes peut être utilisé.
-
 En appuyant une fois sur le bouton “ACTION” LOCI, vous démarrerez l’Oric dans l’interface utilisateur (UI) LOCI, mettant Oric sous le contrôle de LOCI. En quittant LOCI, l’Oric retrouve son fonctionnement précédent.
+Le bouton ACTION LOCI pendant qu’une application Oric est en cours d’exécution suspend l’application (si possible) et affiche l’interface utilisateur LOCI avec la possibilité de reprendre l’application suspendue.
 
-le bouton ACTION LOCI pendant qu’une application Oric est en cours d’exécution suspend l’application (si possible) et affiche l’interface utilisateur LOCI avec la possibilité de reprendre l’application suspendue.
+---
+
+## L'interface Utilisateur (UI)
 
 L’interface clavier utilisateur LOCI permet de configurer le software à charger.
 
