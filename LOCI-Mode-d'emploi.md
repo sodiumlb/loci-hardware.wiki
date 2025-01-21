@@ -57,29 +57,6 @@ L’interface LOCI présente trois boutons :
 3.Firmware – ce bouton caché permet de mettre à niveau le micrologiciel LOCI.
 
 ---
-
-## Alimentation du LOCI
-
-Comme pour les autres extensions, il est préférable d’utiliser un cable de liaison court et en bon état.
-La clé USB est à formater en FAT/exFAT
-
-L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, il est préférable d’alimenter l’Oric avec une alimentation 9V d’au moins 1A, et il est conseiller d’éviter de connecter des accessoires consommateurs d’électricité sur le LOCI.
-Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
-
-
-
-### Charger des fichiers sur le LOCI
-![Copier des fichiers sur une clé USB et la connecter au LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
-
-1. Prendre une clé usb à dédier au LOCI. Les clés usb-c peuvent être directement connectées au LOCI tandis que les clés usb-a nécessiteront un adaptateur ou un hub.
-2. Copier des fichiers Oric disquette (DSK) ou cassette (TAP) ou des banques de ROM (ROM) depuis votre ordinateur et les charger sur la clé usb
-3. Connecter la clé usb au LOCI.
-
-LOCI peut directement utiliser les fichiers présents sur la clé usb. Les fichiers peuvent également être transférés sur la mémoire interne.
-
-
---- 
-
 ## Alimentation de LOCI
 
 LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation complémentaire. Il peut donc être alimenté soit par le port usb-c soit par l'Oric
@@ -89,13 +66,31 @@ LOCI utilise l'alimentation du port de l'Oric et ne necessite pas d'alimentation
 Lorsque le LOCI est alimenté par le port d'extension, le port USB est également alimenté par l'Oric. Dans ce cas, il faut faire attention à ne pas ajouter des périphériques gourmnands en énergie sur le LOCI pour ne pas risquer une surchauffe et une dégradation des régulateurs de tension de l'Oric.
 La puissance de l'alimentation d'origine de l'Oric est de 600mA, utilisés par l'Oric. Il est probable que le LOCI et quelques accessoires ne soient pas suffisamnent alimentés avec l'alimentation d'origine. Il est préférable de changer l'alimentation de l'Oric par une alimentation moderne 9V/1A.
 
- 
-## Connection :
+L’alimentation en électricité du LOCI est réalisée par l’Oric. De fait, il est préférable d’alimenter l’Oric avec une alimentation 9V d’au moins 1A, et il est conseiller d’éviter de connecter des accessoires consommateurs d’électricité sur le LOCI.
+Si le LOCI est alimenté par le concentrateur USB, il déconnectera par sécurité l’alimentation provenant de l’Oric.
+
+## Liaison avec l'Oric
+
+LOCI se connecte à l'Oric sur le port d'extension, avec un cable 34p IDC. Comme pour les autres extensions, il est préférable d’utiliser un cable de liaison court et en bon état.
+Attention à bien connecter la pin 1 du LOCI avec l'Oric
+
+### Charger des fichiers sur le LOCI
+Les fichiers doivent être stockés sur une clé USB pour être accessible à LOCI.
+![Copier des fichiers sur une clé USB et la connecter au LOCI](https://github.com/sodiumlb/loci-hardware/blob/main/docs/images/loci_usb_files_diagram.png)
 
 
-### Interface utilisateur :
+1. Prendre une clé usb à dédier au LOCI. Les clés usb-c peuvent être directement connectées au LOCI tandis que les clés usb-a nécessiteront un adaptateur ou un hub.
+2. Copier des fichiers Oric disquette (DSK) ou cassette (TAP) ou des banques de ROM (ROM) depuis votre ordinateur et les charger sur la clé usb
+3. Connecter la clé usb au LOCI.
 
-### Interface utilisateur
+LOCI peut directement utiliser les fichiers présents sur la clé usb. Les fichiers peuvent également être transférés sur la mémoire interne.
+
+## Connection aux périphériques USB 
+
+La clé USB est à formater en FAT/exFAT
+
+
+
 Lorsque LOCI est sous tension, il est dans un mode passif dans lequel l’ordinateur LOCI n’a pas d’influence. L.a ROM BASIC interne d’Oric démarre, et le chargement physique classique des bandes peut être utilisé.
 
 En appuyant une fois sur le bouton “ACTION” LOCI, vous démarrerez l’Oric dans l’interface utilisateur (UI) LOCI, mettant Oric sous le contrôle de LOCI. En quittant LOCI, l’Oric retrouve son fonctionnement précédent.
