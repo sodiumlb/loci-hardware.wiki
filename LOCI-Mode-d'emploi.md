@@ -134,6 +134,7 @@ Utilisez les touches Haut/Bas pour naviguer et Espace pour sélectionner une ent
 
 Attention, le LOCI est limité à un certain nombre de fichiers gérés dans le répertoire. Un trop grand nombre de fichiers entrainera un filtrage des éléments supplémentaires
 
+### Filtre
 Les listes de répertoires sont dotées d’un filtre de nom de fichier court et insensible à la casse. Celle-ci est automatiquement réglée sur “. DSK » lors de la sélection de l’émulation de disquette et « TAP” lors de la sélection de l’émulation de la cassette. Le filtre est indiqué entre parenthèses sur le bord supérieur droit du navigateur de fichiers. Pour effacer le filtre ou le modifier, accédez au champ de filtre ou appuyez sur le raccourci clavier F. Utilisez la touche Del pour supprimer des caractères et tapez comme d’habitude pour composer un nouveau filtre. Utilisez la touche Return une fois l’édition terminée et la liste des répertoires sera actualisée à l’aide du nouveau filtre.
 
 ### Configuration de l’émulation de disquette
@@ -163,10 +164,10 @@ Utilisez le raccourci clavier O pour accéder à la commande de sélection de la
 > La fonction d'émulation de la souris n'est pas encore fiable.
 Sélectionner Mouse et pressez espace pour passer en mode mouse on. Une souris USB physiquement connectée est reconnue active et LOCI permet l’utilisation d’un curseur basé sur la souris pour l’interface utilisateur LOCI. A noter que la souris ne pourra être utilisée que dans les programmes dédiés ou modifiés.
 
-## Réglage de la synchronisation de l’interface
+### Réglage de la synchronisation de l’interface
 Comme les ordinateurs Oric sont assez capricieux, LOCI a des paramètres pour régler certaines des constantes de retard utilisées dans l’interface entre LOCI et Oric (le bus d’extension Oric). Les deux plus importants peuvent être réglés par l’utilisateur dans l’interface utilisateur, les autres ne sont actuellement signalés que dans la section inférieure droite du menu principal LOCI dans la version actuelle du firmware 1.3. Les valeurs de synchronisation sont stockées dans la mémoire flash LOCI et restent tout au long des cycles d’alimentation.
 
-### Réglage du retard RV1 alias MAP
+#### Réglage du retard RV1 alias MAP
 Si le message « RV1 adjust timing » apparait lors du démarrage des disquettes, le délai RV1 est erroné et doit être ajusté. Le problème est causé par le fait que la ROM Microdisc ne parvient pas à mapper la RAM de superposition en raison de problèmes de synchronisation avec le signal MAP. Pour régler la synchronisation RV1 alias MAP, dans le menu principal LOCI, accédez aux commandes RV1 à l’aide des touches Up/Down ou du raccourci clavier R. Utilisez ensuite les touches +- ou les boutons << >> de l’interface utilisateur pour ajuster la valeur. Effectuez un démarrage avec émulation de disquette pour tester le réglage. Répétez l’opération si nécessaire.
 
 > Usuellement, la valeur de RV1 est de 10
