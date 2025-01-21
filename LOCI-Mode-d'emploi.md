@@ -139,7 +139,7 @@ Les listes de répertoires sont dotées d’un filtre de nom de fichier court et
 ### Configuration de l’émulation de disquette
 LOCI émule l’interface de disquette Oric Microdisc. Il prend en charge quatre lecteurs de disquettes virtuels A, B, C et D. L’insertion d’une disquette est émulée en sélectionnant un . DSK à partir d’une clé USB ou d’un stockage interne, et en l’attribuant à l’une des lettres de lecteur virtuel dans l’interface utilisateur LOCI. Seul le format de disquette MFM_DSK plus récent est pris en charge. L’interrupteur On/Off du Microdisc détermine si le périphérique Microdisc émulé est prioritaire sur la ROM de base lors du démarrage. Il est automatiquement défini sur On lorsqu’un . Le fichier DSK est sélectionné pour un périphérique de disquette virtuelle.
 
-Attention, la protection en écriture des disquettes virtuelles . DSK n’est actuellement pas implémentée. N’utilisez pas LOCI avec la seule copie de vos fichiers !
+> Attention, la protection en écriture des disquettes virtuelles . DSK n’est actuellement pas implémentée. N’utilisez pas LOCI avec la seule copie de vos fichiers !
 
 Pour émuler l’acte physique d’éjection d’une disquette, utilisez le bouton EJECT en regard du lecteur virtuel ou le raccourci clavier Del lorsque le lecteur virtuel est mis en surbrillance.
 
@@ -169,7 +169,7 @@ Comme les ordinateurs Oric sont assez capricieux, LOCI a des paramètres pour r�
 ### Réglage du retard RV1 alias MAP
 Si le message « RV1 adjust timing » apparait lors du démarrage des disquettes, le délai RV1 est erroné et doit être ajusté. Le problème est causé par le fait que la ROM Microdisc ne parvient pas à mapper la RAM de superposition en raison de problèmes de synchronisation avec le signal MAP. Pour régler la synchronisation RV1 alias MAP, dans le menu principal LOCI, accédez aux commandes RV1 à l’aide des touches Up/Down ou du raccourci clavier R. Utilisez ensuite les touches +- ou les boutons << >> de l’interface utilisateur pour ajuster la valeur. Effectuez un démarrage avec émulation de disquette pour tester le réglage. Répétez l’opération si nécessaire.
 
-Usuellement, la valeur de RV1 est de 10
+> Usuellement, la valeur de RV1 est de 10
 
 ### Réglage en automatique du délai de lecture des E/S
 Le minutage des lectures d’E/S ajuste le délai d’envoi des commandes par Oric à LOCI. Si la ROM LOCI démarre correctement, mais qu’il y a des problèmes pour obtenir des listes de répertoires, etc., un ajustement de cette constante peut être nécessaire. Cela se fait par le réglage automatique du délai. Lorsque vous êtes au niveau principal/supérieur de l’interface utilisateur LOCI, utilisez le raccourci clavier S pour démarrer le réglage automatique. Une barre colorée affichera les bonnes et mauvaises valeurs de temps, ainsi que les valeurs sélectionnées.
@@ -178,7 +178,7 @@ Le minutage des lectures d’E/S ajuste le délai d’envoi des commandes par Or
 ### Démarrage et retour
 Après avoir configuré une session dans l’interface utilisateur LOCI, démarrez-la en sélectionnant le bouton BOOT ou en appuyant sur le raccourci clavier Esc. Lorsque le bouton ACTION est appuyé pendant une session en cours, il tente de suspendre la session dans un état de reprise. Si cela réussit, l’interface utilisateur affichera une option de retour RETURN en plus du bouton BOOT de démarrage. Cela permet, par exemple, de modifier . DSK ou . Fichiers TAP montés pendant l’exécution d’un programme.
 
-Attention, l’utilisation de l’interruption et du retour au software peut générer des anomalies dans le fonctionnement de l’Oric.
+> Attention, l’utilisation de l’interruption et du retour au software peut générer des anomalies dans le fonctionnement de l’Oric.
 
 
 # Mise à jour du firmware du LOCI
@@ -195,7 +195,7 @@ Mode d’emploi pour mettre à jour le LOCI, les étapes :
 1. Sur l’ordinateur, copiez le fichier .UF2 sur le périphérique de stockage monté. Le processus est terminé lorsque le voyant LOCI est allumé.
 1. Débranchez le câble, reconnectez LOCI à l’Oric
 
-Note : Le stockage interne du LOCI n’est pas accessible depuis la prise USB. La seule façon de copier des fichiers sur la mémoire interne est d’utiliser l’interface LOCI relié à l’Oric et d’effectuer les copies depuis la clé USB.
+> Note : Le stockage interne du LOCI n’est pas accessible depuis la prise USB. La seule façon de copier des fichiers sur la mémoire interne est d’utiliser l’interface LOCI relié à l’Oric et d’effectuer les copies depuis la clé USB.
 
 Les mises à jour du LOCI sont disponibles au téléchargement sur le [github](https://github.com/sodiumlb/loci-firmware/releases). (https://github.com/sodiumlb/loci-firmware/releases)
 
@@ -212,12 +212,15 @@ Les ROM intégrées peuvent être remplacées par d’autres fichiers ROM sur un
 ## Priorités dans le fonctionnement de la ROM LOCI
 Lorsque l’utilisateur appuie sur le bouton d’action LOCI, LOCI recherche la ROM dans un ordre spécifique dans les fichiers suivants :
 
-“locirom.rp6502” sur un périphérique de stockage USB
-“LOCIROM” dans la mémoire flash interne
-Intégré dans le firmware
-Cela signifie que pour exécuter une ROM supplémentaire, le nouveau fichier ROM n’a besoin d’être copié que sur le périphérique de stockage USB connecté à LOCI. En raison de cet ordre de recherche ROM, attendez 3 à 5 secondes après la mise sous tension avant d’appuyer sur le bouton ACTION. Si vous appuyez sur le bouton ACTION avant que le support USB n’ait été détecté et monté, le système utilise par défaut la ROM LOCI installée sur la mémoire flash interne ou intégrée au micrologiciel.
+1. “locirom.rp6502” sur un périphérique de stockage USB
+2. “LOCIROM” dans la mémoire flash interne
+3. Intégré dans le firmware
 
-Attention : Aucune vérification de version n’est effectuée. Supprimez les ROM Flash USB ou LOCI si vous souhaitez exécuter une autre version.
+Cela signifie que pour exécuter une ROM supplémentaire, le nouveau fichier ROM n’a besoin d’être copié que sur le périphérique de stockage USB connecté à LOCI. 
+
+> En raison de cet ordre de recherche ROM, attendez 3 à 5 secondes après la mise sous tension avant d’appuyer sur le bouton ACTION. Si vous appuyez sur le bouton ACTION avant que le support USB n’ait été détecté et monté, le système utilise par défaut la ROM LOCI installée sur la mémoire flash interne ou intégrée au micrologiciel.
+
+> Attention : Aucune vérification de version n’est effectuée. Supprimez les ROM Flash USB ou LOCI si vous souhaitez exécuter une autre version.
 
 # Avertissement
 LOCI est un projet open source par et pour les utilisateurs d'Oric. Pour plus d'informations, se reporter aux licenses des sous-projets.
