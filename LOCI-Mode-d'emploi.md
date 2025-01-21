@@ -181,8 +181,9 @@ Après avoir configuré une session dans l’interface utilisateur LOCI, démarr
 
 > Attention, l’utilisation de l’interruption et du retour au software peut générer des anomalies dans le fonctionnement de l’Oric.
 
+## Utiliser la ROM de Diagnostic
 
-# Mise à jour du firmware du LOCI
+## Mise à jour du firmware du LOCI
 Le firmware du LOCI est fourni sous la forme d’un fichier “.UF2”. Pour mettre à jour le LOCI, connectez LOCI à un ordinateur avec un cable USB en maintenant appuyé le bouton de mise à jour. Celui-ci détecte alors le LOCI comme un périphérique USB et faites glisser le “.UF2” sur le périphérique de stockage LOCI.
 
 Mode d’emploi pour mettre à jour le LOCI, les étapes :
